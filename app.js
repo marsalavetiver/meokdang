@@ -509,7 +509,7 @@
       : '<a class="btn btn-primary pill-btn" href="#/home">다른 음식 검색</a>';
 
     html += '<p class="ev">' +
-      "자료가 서로 다르면 더 보수적인 기준을 적용했어요. 양은 넘지 않아야 할 하루 최대치예요.<br>" +
+      "자료가 서로 다르면 더 보수적인 기준을 적용했어요.<br>양은 넘지 않아야 할 하루 최대치예요.<br>" +
       '<a class="report" href="' + mailto("정보 확인 요청: " + food.name + " · " + state.state) + '" target="_blank" rel="noopener">정보 오류 신고 ›</a></p>';
 
     render(html, { back: true, title: food.name });
