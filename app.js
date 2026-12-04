@@ -55,7 +55,12 @@
     "Kinship-감": "https://kinship.com/dog-nutrition/can-dogs-eat-persimmons",
     "Kinship-간": "https://www.kinship.com/uk/dog-health/can-dogs-eat-liver-vitamin-a-toxicity",
     "코메디닷컴": "https://kormedi.com/1405525/",
-    "KFSI 웹진": "https://www.kfsi.or.kr/contents/webzine/201712/sub04-01.html"
+    "KFSI 웹진": "https://www.kfsi.or.kr/contents/webzine/201712/sub04-01.html",
+    "Hepper-굴": "https://www.hepper.com/can-dogs-eat-oysters/",
+    "Chewy-해산물": "https://www.chewy.com/education/dog/food-and-nutrition/can-dogs-eat-seafood",
+    "AKC-소금": "https://www.akc.org/expert-advice/nutrition/hazardous-cookout-food/",
+    "Hepper-매운 음식": "https://articles.hepper.com/can-dogs-eat-spicy-food/",
+    "Hill's-매운 음식": "https://www.hillspet.ca/en-ca/dog-care/nutrition-feeding/can-dogs-eat-spicy-food"
   };
 
   /* ---------- 저장 (이 기기에만) ---------- */
@@ -448,7 +453,7 @@
       var url = SOURCES[key];
       return url ? '<a href="' + url + '" target="_blank" rel="noopener">' + esc(src) + "</a>" : esc(src);
     });
-    return '<p class="src-line"><b>근거</b> ' + items.join(", ") + '<span class="dot" aria-hidden="true">·</span>' + esc(DATA.reviewedAt.replace(/-/g, ".")) + " 검토</p>";
+    return '<p class="src-line"><b>근거</b> ' + items.join(", ") + '<span class="dot" aria-hidden="true">·</span>' + esc((state.reviewedAt || DATA.reviewedAt).replace(/-/g, ".")) + " 검토</p>";
   }
 
   function viewFood(id, si) {

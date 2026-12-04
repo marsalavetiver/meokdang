@@ -1,7 +1,7 @@
 // tools/build_data.py로 만든 파일이다. 직접 고치지 말고 데이터 시트를 고친 뒤 다시 만든다.
 window.MEOKDANG_DATA = {
  "reviewedAt": "2026-11-11",
- "rows": 113,
+ "rows": 127,
  "foods": [
   {
    "id": "f001",
@@ -485,6 +485,89 @@ window.MEOKDANG_DATA = {
    "flags": [
     "pancreas"
    ],
+   "needsCheck": false
+  },
+  {
+   "id": "f092",
+   "name": "김치",
+   "aliases": [
+    "배추김치",
+    "깍두기",
+    "총각김치",
+    "백김치",
+    "물김치",
+    "김장",
+    "김칫소",
+    "파김치"
+   ],
+   "category": "veg",
+   "verdict": "no",
+   "states": [
+    {
+     "state": "배추김치·깍두기·총각김치 등",
+     "verdict": "no",
+     "amount": null,
+     "prep": null,
+     "caution": "마늘·파·양파가 들어감, 물에 씻어도 양념 성분이 남음",
+     "sources": [
+      "ASPCA"
+     ],
+     "reviewedAt": "2026-12-04"
+    },
+    {
+     "state": "백김치·물김치",
+     "verdict": "no",
+     "amount": null,
+     "prep": null,
+     "caution": "맵지 않아도 마늘·파가 들어감",
+     "sources": [
+      "ASPCA"
+     ],
+     "reviewedAt": "2026-12-04"
+    },
+    {
+     "state": "김장 속(양념)",
+     "verdict": "no",
+     "amount": null,
+     "prep": null,
+     "caution": "마늘·파·젓갈·고춧가루가 모여 있음, 김장하는 날 떨어진 양념 주의",
+     "sources": [
+      "ASPCA",
+      "AKC-소금"
+     ],
+     "reviewedAt": "2026-12-04"
+    }
+   ],
+   "flags": [],
+   "needsCheck": false
+  },
+  {
+   "id": "f093",
+   "name": "고추·고춧가루",
+   "aliases": [
+    "고추",
+    "고춧가루",
+    "청양고추",
+    "고추장",
+    "매운음식"
+   ],
+   "category": "veg",
+   "verdict": "warn",
+   "states": [
+    {
+     "state": "고춧가루·청양고추 등 매운 고추",
+     "verdict": "warn",
+     "amount": null,
+     "prep": null,
+     "caution": "독성은 없지만 매운 성분이 위·장을 자극해 구토·설사",
+     "sources": [
+      "Hepper-매운 음식",
+      "Hill's-매운 음식"
+     ],
+     "reviewedAt": "2026-12-04"
+    }
+   ],
+   "flags": [],
    "needsCheck": false
   },
   {
@@ -1892,6 +1975,194 @@ window.MEOKDANG_DATA = {
    "needsCheck": false
   },
   {
+   "id": "f094",
+   "name": "굴",
+   "aliases": [
+    "생굴",
+    "굴회",
+    "석화",
+    "굴전",
+    "굴튀김",
+    "굴국밥",
+    "건조굴",
+    "말린굴",
+    "건굴"
+   ],
+   "category": "sea",
+   "verdict": "mixed",
+   "states": [
+    {
+     "state": "찌거나 삶은 것, 양념 없이",
+     "verdict": "cond",
+     "amount": {
+      "s": "20g",
+      "m": "50g",
+      "l": "85g",
+      "note": null
+     },
+     "prep": "완전히 익히고 양념 없이, 잘게",
+     "caution": "처음엔 조금만 주고 알레르기 반응 확인, 껍데기 조각이 없는지 확인",
+     "sources": [
+      "Chewy-해산물",
+      "Hepper-굴"
+     ],
+     "reviewedAt": "2026-12-04"
+    },
+    {
+     "state": "반려동물용 건조굴 (무염·무첨가)",
+     "verdict": "cond",
+     "amount": {
+      "s": "5g",
+      "m": "12g",
+      "l": "20g",
+      "note": null
+     },
+     "prep": "반려동물용 무염 제품만, 작게 잘라서",
+     "caution": "수분이 빠져 열량이 높음, 포장의 급여량이 더 적으면 그 양을 따르기",
+     "sources": [
+      "Hepper-굴"
+     ],
+     "reviewedAt": "2026-12-04"
+    },
+    {
+     "state": "생굴·굴회",
+     "verdict": "no",
+     "amount": null,
+     "prep": null,
+     "caution": "날 굴은 세균 때문에 식중독 위험, 겨울철 특히 주의",
+     "sources": [
+      "Hepper-굴",
+      "Chewy-해산물"
+     ],
+     "reviewedAt": "2026-12-04"
+    },
+    {
+     "state": "사람용 말린 굴 (건굴·굴자반)",
+     "verdict": "warn",
+     "amount": null,
+     "prep": null,
+     "caution": "염장하거나 간을 해서 말려 짬, 반려동물용 무염 제품과 구분",
+     "sources": [
+      "AKC-소금"
+     ],
+     "reviewedAt": "2026-12-04"
+    },
+    {
+     "state": "굴전·굴튀김·굴국밥",
+     "verdict": "warn",
+     "amount": null,
+     "prep": null,
+     "caution": "기름·밀가루·소금·파·마늘이 들어감",
+     "sources": [
+      "Chewy-해산물"
+     ],
+     "reviewedAt": "2026-12-04"
+    },
+    {
+     "state": "껍데기",
+     "verdict": "no",
+     "amount": null,
+     "prep": null,
+     "caution": "삼키면 장이 막힐 수 있음, 삼켰으면 병원",
+     "sources": [
+      "Chewy-해산물"
+     ],
+     "reviewedAt": "2026-12-04"
+    }
+   ],
+   "flags": [
+    "kidney"
+   ],
+   "needsCheck": false
+  },
+  {
+   "id": "f095",
+   "name": "다시마",
+   "aliases": [
+    "다시마튀각",
+    "튀각",
+    "다시마부각"
+   ],
+   "category": "sea",
+   "verdict": "mixed",
+   "states": [
+    {
+     "state": "불린 것, 무염",
+     "verdict": "cond",
+     "amount": {
+      "s": "5g",
+      "m": "10g",
+      "l": "20g",
+      "note": null
+     },
+     "prep": "불려서 짠기를 빼고 잘게",
+     "caution": "미역보다 요오드가 훨씬 많아 아주 조금만, 자주 주지 않기, 갑상선 질환견은 피하기",
+     "sources": [
+      "AKC-해조류"
+     ],
+     "reviewedAt": "2026-12-04"
+    },
+    {
+     "state": "마른 것 그대로",
+     "verdict": "warn",
+     "amount": null,
+     "prep": null,
+     "caution": "위에서 불어나 막힐 수 있음",
+     "sources": [
+      "AKC-해조류"
+     ],
+     "reviewedAt": "2026-12-04"
+    },
+    {
+     "state": "튀각·부각·조미·염장 다시마",
+     "verdict": "warn",
+     "amount": null,
+     "prep": null,
+     "caution": "기름·설탕·소금이 들어감",
+     "sources": [
+      "AKC-해조류",
+      "AKC-소금"
+     ],
+     "reviewedAt": "2026-12-04"
+    }
+   ],
+   "flags": [
+    "thyroid"
+   ],
+   "needsCheck": false
+  },
+  {
+   "id": "f096",
+   "name": "젓갈",
+   "aliases": [
+    "새우젓",
+    "액젓",
+    "멸치액젓",
+    "까나리액젓",
+    "명란젓",
+    "명란",
+    "창난젓",
+    "오징어젓"
+   ],
+   "category": "sea",
+   "verdict": "no",
+   "states": [
+    {
+     "state": "새우젓·멸치액젓·명란젓 등",
+     "verdict": "no",
+     "amount": null,
+     "prep": null,
+     "caution": "소금이 매우 많아 나트륨 중독 위험, 양념 젓갈은 마늘·고춧가루도 들어감, 많이 먹었으면 병원",
+     "sources": [
+      "AKC-소금"
+     ],
+     "reviewedAt": "2026-12-04"
+    }
+   ],
+   "flags": [],
+   "needsCheck": false
+  },
+  {
    "id": "f064",
    "name": "달걀",
    "aliases": [
@@ -2733,13 +3004,13 @@ window.MEOKDANG_DATA = {
   "초콜릿"
  ],
  "season": {
-  "title": "11월에 많이 찾는 음식",
+  "title": "12월에 많이 찾는 음식",
   "items": [
    "귤",
-   "감",
-   "고구마",
-   "배",
-   "단호박"
+   "딸기",
+   "굴",
+   "김치",
+   "초콜릿"
   ]
  }
 };

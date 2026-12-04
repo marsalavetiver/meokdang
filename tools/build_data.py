@@ -80,27 +80,35 @@ ALIASES = {
     "초콜릿": ["초코", "초코렛", "초콜렛", "카카오"],
     "자일리톨 껌·간식": ["자일리톨", "껌"],
     "레몬·자몽": ["레몬", "자몽"],
+    "굴": ["생굴", "굴회", "석화", "굴전", "굴튀김", "굴국밥", "건조굴", "말린굴", "건굴"],
+    "다시마": ["다시마튀각", "튀각", "다시마부각"],
+    "젓갈": ["새우젓", "액젓", "멸치액젓", "까나리액젓", "명란젓", "명란", "창난젓", "오징어젓"],
+    "김치": ["배추김치", "깍두기", "총각김치", "백김치", "물김치", "김장", "김칫소", "파김치"],
+    "고추·고춧가루": ["고추", "고춧가루", "청양고추", "고추장", "매운음식"],
 }
 
 # 질환별로 피할 음식(데이터 시트의 '질환견 주의 기준' 표를 음식 이름에 맞춘 것)
 KIDNEY = {
     "닭가슴살", "소고기", "돼지고기", "오리고기", "돼지 간", "허파", "염통", "오소리감투(위)",
     "연어", "고등어", "새우", "치즈", "식빵", "바게트·모닝빵", "햄·소시지", "순대",
-    "황태", "북어", "멸치", "김", "메추리알", "보쌈", "광어회",
+    "황태", "북어", "멸치", "김", "메추리알", "보쌈", "광어회", "굴",
 }
 PANCREAS = {
     "소고기", "돼지고기", "족발", "보쌈", "도가니", "햄·소시지", "순대", "방어회", "고등어",
     "오리고기", "치즈", "달걀", "땅콩", "아몬드", "호두", "아보카도", "바게트·모닝빵", "단팥빵·크림빵",
 }
-THYROID = {"김", "미역"}
+THYROID = {"김", "미역", "다시마"}
 
 # 많이 묻는 순 (홈 칩 순서)
 POPULAR = [
     "포도", "고구마", "닭가슴살", "황태", "수박", "김", "사과", "달걀",
     "바나나", "우유", "양파", "치즈", "귤", "떡", "블루베리", "초콜릿",
 ]
-# 이달의 음식 (11월)
-SEASON = {"title": "11월에 많이 찾는 음식", "items": ["귤", "감", "고구마", "배", "단호박"]}
+# 이달의 음식 (12월)
+SEASON = {"title": "12월에 많이 찾는 음식", "items": ["귤", "딸기", "굴", "김치", "초콜릿"]}
+
+# 처음 시트와 검토일이 다른 음식 (음식 이름: 검토일)
+REVIEWED = {"굴": "2026-12-04", "다시마": "2026-12-04", "젓갈": "2026-12-04", "김치": "2026-12-04", "고추·고춧가루": "2026-12-04"}
 
 
 def slug(i):
@@ -154,9 +162,28 @@ def main(path):
             "sources": [s.strip() for s in source.split(",") if s.strip()],
         })
 
+    # 음식 ID는 한 번 정하면 바꾸지 않는다(이벤트·바로가기가 ID를 쓴다). 새 음식은 뒤 번호를 받는다.
+    old_ids = {}
+    old_js = Path(__file__).resolve().parent.parent.joinpath("data", "foods.js")
+    if old_js.exists():
+        t = old_js.read_text(encoding="utf-8")
+        for f in json.loads(t[t.index("{"): t.rindex("}") + 1])["foods"]:
+            old_ids[f["name"]] = f["id"]
+    next_no = max([int(v[1:]) for v in old_ids.values()] + [0]) + 1
+
     out = []
     for i, name in enumerate(order, 1):
         f = foods[name]
+        if name in old_ids:
+            fid = old_ids[name]
+        elif old_ids:
+            fid = slug(next_no)
+            next_no += 1
+        else:
+            fid = slug(i)
+        if name in REVIEWED:
+            for st in f["states"]:
+                st["reviewedAt"] = REVIEWED[name]
         verdicts = {s["verdict"] for s in f["states"]}
         flags = []
         if name in KIDNEY:
@@ -166,7 +193,7 @@ def main(path):
         if name in THYROID:
             flags.append("thyroid")
         out.append({
-            "id": slug(i),
+            "id": fid,
             "name": name,
             "aliases": ALIASES.get(name, []),
             "category": f["category"],
